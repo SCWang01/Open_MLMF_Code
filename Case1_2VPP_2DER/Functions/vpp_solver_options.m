@@ -1,0 +1,26 @@
+function options = vpp_solver_options(params)
+%VPP_SOLVER_OPTIONS Build the shared YALMIP/Gurobi solver configuration.
+
+%% ---- Validate --------------------------------------------------------------
+if exist('sdpvar', 'file') ~= 2 || exist('optimize', 'file') ~= 2
+    error('vpp_solver_options:YALMIPUnavailable', ...
+        'YALMIP must be on the MATLAB path.');
+end
+required_fields = {'name', 'verbose', 'mip_gap'};
+for field_index = 1:numel(required_fields)
+    field_name = required_fields{field_index};
+    if ~isfield(params.solver, field_name)
+        error('vpp_solver_options:MissingSolverSetting', ...
+            'params.solver.%s is required.', field_name);
+    end
+end
+
+%% ---- Assemble output -------------------------------------------------------
+options = sdpsettings( ...
+    'solver', params.solver.name, ...
+    'verbose', params.solver.verbose, ...
+    'gurobi.NonConvex', 2, ...
+    'gurobi.MIPGap', params.solver.mip_gap, ...
+    'gurobi.FeasibilityTol', 1e-9, ...
+    'gurobi.OptimalityTol', 1e-9);
+end

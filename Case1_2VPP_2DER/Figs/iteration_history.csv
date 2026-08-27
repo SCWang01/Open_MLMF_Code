@@ -1,0 +1,4 @@
+iteration,x1,x2,y12,y21,R1,R2,step_norm,solver_problem,solver_status,converged
+0,0.1,0.1,1,1,90,80,NaN,0,Initial DER response: Successfully solved (GUROBI),0
+1,0.298,0.198,1,1.00000000029104,109.800000008673,89.8000000203727,0.220925326750918,0,VPP1: Successfully solved (GUROBI-NONCONVEX) | VPP2: Successfully solved (GUROBI-NONCONVEX),0
+2,0.298,0.198,1,1.00000000029104,109.800000008673,89.8000000203727,0,0,VPP1: Successfully solved (GUROBI-NONCONVEX) | VPP2: Successfully solved (GUROBI-NONCONVEX),1
